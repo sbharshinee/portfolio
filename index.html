@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harshinee Baaskar · Hands-on AI Product Builder</title>
+<meta name="description" content="Harshinee Baaskar — hands-on AI Product Builder / Product Engineer in Berlin. Play my career, then read the story." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FFF3E2;
+    --ink: #17131F;
+    --pink: #FF5C7A;
+    --purple: #7B6CFF;
+    --mint: #12C79B;
+    --yellow: #FFC93C;
+    --sky: #45C4FF;
+    --sh: 6px 6px 0 var(--ink);
+    --sh-lg: 10px 10px 0 var(--ink);
+    --bd: 3px solid var(--ink);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image: radial-gradient(var(--ink) 1.1px, transparent 1.1px);
+    background-size: 26px 26px;
+    background-position: -13px -13px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; }
+
+  /* ---- nav ---- */
+  nav {
+    position: sticky; top: 0; z-index: 60; background: var(--paper);
+    border-bottom: var(--bd);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand {
+    font-family: "Press Start 2P", monospace; font-size: 0.75rem; color: var(--ink);
+    background: var(--yellow); border: var(--bd); box-shadow: 4px 4px 0 var(--ink);
+    padding: 9px 12px; border-radius: 8px;
+  }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a {
+    text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 12px;
+    border-radius: 8px; border: 2px solid transparent; transition: 0.12s;
+  }
+  .nav-links a:hover { border: var(--bd); background: #fff; box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px,-1px); }
+  @media (max-width: 680px) { .nav-links { display: none; } .brand { font-size: 0.6rem; } }
+
+  /* ---- hero = the game ---- */
+  .hero { padding: 40px 0 26px; }
+  .hero-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .sticker {
+    font-family: "Press Start 2P", monospace; font-size: 0.6rem; padding: 8px 12px; border: var(--bd);
+    box-shadow: 4px 4px 0 var(--ink); border-radius: 8px; display: inline-block;
+  }
+  .sticker.pink { background: var(--pink); color: #fff; transform: rotate(-3deg); }
+  .sticker.mint { background: var(--mint); color: #fff; transform: rotate(2deg); }
+  .sticker.sky  { background: var(--sky); color: var(--ink); transform: rotate(-1.5deg); }
+
+  h1.mega {
+    font-size: clamp(2.4rem, 7.5vw, 5.2rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 700;
+    margin: 6px 0 14px;
+  }
+  h1.mega .hl { background: var(--yellow); padding: 0 8px; box-shadow: 4px 4px 0 var(--ink); display: inline-block; transform: rotate(-1deg); }
+  h1.mega em { font-style: normal; color: var(--pink); }
+  .hero-sub { font-size: clamp(1rem, 2.2vw, 1.25rem); max-width: 640px; font-weight: 500; }
+  .hero-sub b { background: var(--sky); padding: 0 5px; box-shadow: 2px 2px 0 var(--ink); }
+
+  .game-frame {
+    margin-top: 26px; border: var(--bd); box-shadow: var(--sh-lg); border-radius: 16px; overflow: hidden;
+    background: #6db3ff; position: relative;
+  }
+  .game-frame .label {
+    position: absolute; top: -1px; left: 22px; z-index: 3; background: var(--purple); color: #fff;
+    font-family: "Press Start 2P", monospace; font-size: 0.58rem; padding: 8px 12px;
+    border: var(--bd); border-top: none; box-shadow: 3px 3px 0 var(--ink); border-radius: 0 0 8px 8px;
+  }
+  .game-frame iframe { width: 100%; aspect-ratio: 960 / 500; display: block; border: 0; }
+  .play-hint { text-align: center; margin-top: 12px; font-weight: 600; font-size: 0.92rem; }
+  .play-hint a { color: var(--purple); }
+
+  /* ---- marquee ---- */
+  .marquee {
+    border-top: var(--bd); border-bottom: var(--bd); background: var(--ink); color: var(--paper);
+    overflow: hidden; margin-top: 40px; padding: 12px 0;
+  }
+  .marquee .track { display: inline-flex; white-space: nowrap; animation: scroll 24s linear infinite; }
+  .marquee span { font-family: "Press Start 2P", monospace; font-size: 0.72rem; padding: 0 22px; }
+  .marquee .star { color: var(--yellow); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---- sections ---- */
+  section { padding: 66px 0; }
+  .kicker { font-family: "Press Start 2P", monospace; font-size: 0.62rem; color: var(--purple); margin-bottom: 16px; }
+  h2 { font-size: clamp(1.8rem, 4.6vw, 3rem); letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 14px; }
+  h2 .mark { background: var(--mint); color: #fff; padding: 0 8px; box-shadow: 4px 4px 0 var(--ink); display: inline-block; }
+  .lead { font-size: 1.08rem; max-width: 620px; font-weight: 500; margin-bottom: 34px; }
+
+  /* stat blocks */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  @media (max-width: 680px){ .stats { grid-template-columns: repeat(2,1fr); } }
+  .stat { border: var(--bd); border-radius: 14px; box-shadow: var(--sh); padding: 20px; }
+  .stat:nth-child(1){ background: var(--pink); color:#fff; transform: rotate(-1.5deg); }
+  .stat:nth-child(2){ background: var(--purple); color:#fff; transform: rotate(1.5deg); }
+  .stat:nth-child(3){ background: var(--sky); transform: rotate(-1deg); }
+  .stat:nth-child(4){ background: var(--yellow); transform: rotate(1deg); }
+  .stat .num { font-family: "Press Start 2P", monospace; font-size: 1.5rem; }
+  .stat .lbl { font-weight: 600; margin-top: 10px; font-size: 0.92rem; }
+
+  /* story cards */
+  .story-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+  @media (max-width: 760px){ .story-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: #fff; border: var(--bd); border-radius: 16px; box-shadow: var(--sh); padding: 24px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover { transform: translate(-2px,-2px); box-shadow: var(--sh-lg); }
+  .card .badge {
+    font-family: "Press Start 2P", monospace; font-size: 0.5rem; padding: 6px 8px; border: var(--bd);
+    box-shadow: 3px 3px 0 var(--ink); border-radius: 6px; display: inline-block; margin-bottom: 14px;
+  }
+  .card:nth-child(1) .badge { background: var(--pink); color:#fff; }
+  .card:nth-child(2) .badge { background: var(--sky); }
+  .card:nth-child(3) .badge { background: var(--mint); color:#fff; }
+  .card .ico { font-size: 2rem; }
+  .card h3 { font-size: 1.2rem; margin: 8px 0; }
+  .card p { font-weight: 500; }
+  .card p b { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); padding: 0 3px; }
+
+  .punch {
+    margin-top: 40px; background: var(--ink); color: var(--paper); border-radius: 16px; padding: 34px;
+    font-size: clamp(1.15rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.4; box-shadow: var(--sh-lg);
+    border: var(--bd);
+  }
+  .punch b { color: var(--yellow); }
+
+  /* polaroid photo */
+  .polaroid {
+    background: #fff; border: var(--bd); box-shadow: var(--sh-lg); padding: 14px 14px 0; border-radius: 8px;
+    max-width: 620px; margin: 44px auto 0; transform: rotate(-1.5deg);
+  }
+  .polaroid img { width: 100%; display: block; border: 2px solid var(--ink); }
+  .polaroid .cap { padding: 14px 6px 18px; }
+  .polaroid .cap .t { font-weight: 700; font-size: 1.05rem; }
+  .polaroid .cap .s { font-weight: 500; font-size: 0.9rem; opacity: 0.75; margin-top: 3px; }
+  .tape {
+    position: relative; width: 120px; height: 26px; background: rgba(255,201,60,0.7); margin: -26px auto 0;
+    transform: rotate(-3deg); border: 1px dashed rgba(0,0,0,0.25);
+  }
+
+  /* timeline */
+  .timeline { border-left: var(--bd); margin-left: 8px; padding-left: 26px; }
+  .job { position: relative; padding-bottom: 30px; }
+  .job::before {
+    content: ""; position: absolute; left: -35px; top: 4px; width: 16px; height: 16px; background: var(--pink);
+    border: var(--bd); border-radius: 50%;
+  }
+  .job:first-child::before { background: var(--mint); }
+  .job-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .job-role { font-size: 1.15rem; font-weight: 700; }
+  .job-co { font-weight: 600; color: var(--purple); }
+  .job-date { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; margin-left: auto; opacity: 0.7; }
+  .job p { font-weight: 500; margin-top: 6px; }
+  .job p b { background: var(--sky); box-shadow: 2px 2px 0 var(--ink); padding: 0 3px; }
+
+  /* skills */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-family: "JetBrains Mono", monospace; font-size: 0.85rem; font-weight: 500; padding: 8px 14px;
+    background: #fff; border: var(--bd); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); cursor: default;
+    transition: 0.12s;
+  }
+  .chip:hover { transform: translate(-2px,-2px) rotate(-2deg); box-shadow: 5px 5px 0 var(--ink); background: var(--yellow); }
+  .skill-group { margin-bottom: 24px; }
+  .skill-group h3 { font-size: 0.95rem; margin-bottom: 12px; }
+
+  /* terminal */
+  .terminal { background: #17131f; border: var(--bd); border-radius: 14px; box-shadow: var(--sh-lg); overflow: hidden; font-family: "JetBrains Mono", monospace; font-size: 0.9rem; }
+  .term-bar { display: flex; gap: 8px; align-items: center; padding: 12px 16px; background: #241d33; border-bottom: 2px solid #000; }
+  .term-bar span { width: 12px; height: 12px; border-radius: 50%; }
+  .term-bar .r{background:#ff5f56;} .term-bar .y{background:#ffbd2e;} .term-bar .g{background:#27c93f;}
+  .term-title { margin-left: 8px; color: #9a9ab0; font-size: 0.78rem; }
+  .term-body { padding: 20px; min-height: 190px; color: #e6e6f0; }
+  .term-line { white-space: pre-wrap; }
+  .term-prompt { color: var(--mint); }
+  .term-out { color: #a6a6bd; }
+  .cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--mint); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* contact */
+  .contact { background: var(--purple); color: #fff; border: var(--bd); border-radius: 20px; box-shadow: var(--sh-lg); padding: 48px 30px; text-align: center; }
+  .contact h2 { color: #fff; }
+  .contact p { font-weight: 500; margin-bottom: 26px; }
+  .btn {
+    display: inline-block; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+    padding: 13px 22px; border: var(--bd); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); transition: 0.12s;
+  }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-pink { background: var(--pink); color: #fff; }
+  .btn-big { font-size: 1.05rem; padding: 16px 28px; font-family: "Press Start 2P", monospace; font-size: 0.72rem; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+  footer { border-top: var(--bd); padding: 30px 0 50px; text-align: center; font-weight: 500; }
+  footer .tip { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; opacity: 0.65; margin-top: 6px; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">HB ▸</div>
+    <div class="nav-links">
+      <a href="#play">▶ Play</a>
+      <a href="#story">Story</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO = THE GAME -->
+<section class="hero" id="play">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="sticker pink">▶ PLAYABLE PORTFOLIO</span>
+      <span class="sticker mint">BERLIN 🇩🇪</span>
+      <span class="sticker sky">OPEN TO WORK</span>
+    </div>
+    <h1 class="mega">Don't read my resume.<br /><span class="hl">Play</span> it. <em>▶</em></h1>
+    <p class="hero-sub">I'm Harshinee — a hands-on <b>AI Product Builder / Product Engineer</b>. I faked the confidence, earned the competence. Run through my career below to see how.</p>
+
+    <div class="game-frame">
+      <div class="label">HARSHINEE'S CAREER QUEST</div>
+      <iframe src="game.html?embed=1" title="Harshinee's Career Quest — a playable career platformer" loading="eager"></iframe>
+    </div>
+    <p class="play-hint">👆 Click the game, then <b>← → </b> to move and <b>SPACE</b> to jump · or <a href="game.html">open it full-screen ↗</a></p>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    <span>SHIPS END TO END</span><span class="star">★</span><span>LEADS QA &amp; TEST AUTOMATION</span><span class="star">★</span><span>OWNS PRODUCTION STABILITY</span><span class="star">★</span><span>BUILDS IN CLAUDE CODE</span><span class="star">★</span><span>LOVES MESSY PROBLEMS</span><span class="star">★</span>
+    <span>SHIPS END TO END</span><span class="star">★</span><span>LEADS QA &amp; TEST AUTOMATION</span><span class="star">★</span><span>OWNS PRODUCTION STABILITY</span><span class="star">★</span><span>BUILDS IN CLAUDE CODE</span><span class="star">★</span><span>LOVES MESSY PROBLEMS</span><span class="star">★</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="2">0</div><div class="lbl">Years in Product</div></div>
+      <div class="stat reveal"><div class="num" data-count="6">0</div><div class="lbl">Roles, all self-taught</div></div>
+      <div class="stat reveal"><div class="num" data-count="3">0</div><div class="lbl">Languages spoken</div></div>
+      <div class="stat reveal"><div class="num" data-count="0" data-suffix="→1">0</div><div class="lbl">MVPs shipped to Pilot</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="wrap">
+    <div class="kicker reveal">// THE HONEST VERSION</div>
+    <h2 class="reveal">I <span class="mark">"faked it"</span> — then learned every bit for real</h2>
+    <p class="lead reveal">I said yes to things I didn't know how to do yet. No PM playbook, no engineering title, no roadmap. Just the nerve to jump in — and then I actually learned all of it, hands-on, by building.</p>
+
+    <div class="story-grid">
+      <div class="card reveal">
+        <span class="badge">01 · SAID YES</span>
+        <div class="ico">🙋‍♀️</div>
+        <h3>"I can figure it out"</h3>
+        <p>Analytics at Personio, an AI MVP at Digital Product School, product ownership at DCS — I took each on before I "qualified" for it. Fake-it-till-you-make-it, one uncomfortable yes at a time.</p>
+      </div>
+      <div class="card reveal">
+        <span class="badge">02 · LEARNED BY DOING</span>
+        <div class="ico">🛠️</div>
+        <h3>Then actually learned it</h3>
+        <p>No faking your way through shipping. I learned specs, discovery, SQL, AI agent evaluation and <b>test automation</b> the only way that sticks — by building real things and breaking them until they worked.</p>
+      </div>
+      <div class="card reveal">
+        <span class="badge">03 · OWNED IT</span>
+        <div class="ico">🤖</div>
+        <h3>Now I own production</h3>
+        <p>At Inca I went from "first product hire, figuring it out" to owning an insurance-claims workflow end to end — <b>leading QA, test automation, and production stability.</b></p>
+      </div>
+    </div>
+
+    <p class="punch reveal">Here's the honest truth: <b>I faked the confidence, but I earned the competence.</b> Every role started as a leap I wasn't ready for — and ended with me genuinely knowing how to build it. That's not luck. That's a learning engine. 🚀</p>
+
+    <figure class="polaroid reveal">
+      <div class="tape"></div>
+      <img src="assets/hackathon-pitch.jpg" alt="Harshinee pitching a project on stage at a hackathon" loading="lazy" />
+      <figcaption class="cap">
+        <div class="t">Caught in the act: mid-pitch at a hackathon 😄</div>
+        <div class="s">Built something new with a team, then got up to demo it to a full room. The learning engine in motion.</div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="kicker reveal">// THE RECEIPTS</div>
+    <h2 class="reveal">Where I've <span class="mark">built</span></h2>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="job-head"><span class="job-role">Junior AI Product Manager</span><span class="job-co">· Inca</span><span class="job-date">Oct 2025 – Now</span></div>
+        <p>Own an insurance-claims automation workflow end to end — framing user problems, writing PRDs, defining how the AI agents behave. I <b>lead QA, test automation, and production stability</b>: writing and maintaining automated tests, triaging bugs, validating changes before release, and keeping the live product reliable.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><span class="job-role">Founders Associate Intern (Product)</span><span class="job-co">· Inca</span><span class="job-date">Sep – Oct 2025</span></div>
+        <p>First product hire, supporting the CPO from zero — the MVP I helped build and launch became the company's Pilot. Ran the full product loop: backlog, specs, and shipping features with engineering (building directly in Claude Code). Curated datasets to train &amp; evaluate AI agents.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><span class="job-role">Product Owner Intern</span><span class="job-co">· Digital Charging Solutions</span><span class="job-date">Nov 2024 – Aug 2025</span></div>
+        <p>Owned feature delivery on a B2B SaaS fleet management platform — discovery through release — defining user stories and acceptance criteria with POs, engineers, and business stakeholders.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><span class="job-role">Product Manager (Working Student)</span><span class="job-co">· Reev</span><span class="job-date">Mar – Aug 2024</span></div>
+        <p>Ran market &amp; competitor analysis to surface trends and growth opportunities, translating findings into prioritized user stories.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><span class="job-role">Product Manager Intern</span><span class="job-co">· Digital Product School (UnternehmerTUM)</span><span class="job-date">Sep – Dec 2023</span></div>
+        <p>Led a cross-functional team to build and ship an AI-based B2B MVP in 3 months, integrating external data into AI-driven forecasting models.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><span class="job-role">Product Analytics (Working Student)</span><span class="job-co">· Personio</span><span class="job-date">Mar – Aug 2022</span></div>
+        <p>Built SQL &amp; Tableau dashboards tracking core product KPIs, enabling data-driven strategy across the PM team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker reveal">// THE TOOLKIT</div>
+    <h2 class="reveal">What I <span class="mark">work with</span></h2>
+    <p class="lead reveal">Hover the chips — they wiggle. Like me under a deadline.</p>
+    <div class="skill-group reveal">
+      <h3>AI &amp; Product Tools</h3>
+      <div class="chips">
+        <span class="chip">Claude Code</span><span class="chip">Figma</span><span class="chip">Mixpanel</span><span class="chip">Looker</span><span class="chip">Google Analytics</span><span class="chip">JIRA</span><span class="chip">Confluence</span><span class="chip">Notion</span><span class="chip">n8n</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Technical</h3>
+      <div class="chips">
+        <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Tableau</span><span class="chip">Test Automation</span><span class="chip">Agile / Scrum</span><span class="chip">AI Agent Evaluation</span><span class="chip">Requirement Engineering</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Languages</h3>
+      <div class="chips">
+        <span class="chip">English · Professional</span><span class="chip">Tamil · Native</span><span class="chip">German · A2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<section id="terminal">
+  <div class="wrap">
+    <div class="kicker reveal">// ONE MORE TOY</div>
+    <h2 class="reveal">Ask my <span class="mark">terminal</span></h2>
+    <p class="lead reveal">I live in Claude Code — so here's a shell that answers. Scroll to it and type <code style="background:var(--yellow);padding:0 4px;box-shadow:2px 2px 0 var(--ink);">help</code>.</p>
+    <div class="terminal reveal">
+      <div class="term-bar"><span class="r"></span><span class="y"></span><span class="g"></span><span class="term-title">harshinee@berlin ~ %</span></div>
+      <div class="term-body" id="term" tabindex="0">
+        <div id="term-history"></div>
+        <div class="term-line"><span class="term-prompt">➜ </span><span id="term-input"></span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="kicker" style="color:var(--yellow);">// LET'S BUILD</div>
+      <h2>Got a hard product problem?</h2>
+      <p>I like ambiguity, regulated messes, and shipping fast. Let's make something.</p>
+      <div class="row">
+        <a class="btn btn-yellow" href="mailto:sbharshinee@gmail.com">✉ sbharshinee@gmail.com</a>
+        <a class="btn btn-white" href="https://linkedin.com/in/sbharshinee" target="_blank" rel="noopener">in · LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built &amp; shipped by Harshinee Baaskar · Berlin 🇩🇪</p>
+    <p class="tip">tip: type the Konami code ↑↑↓↓←→←→ba anywhere</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const cio = new IntersectionObserver((es)=>{es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el=e.target, target=+el.dataset.count, suffix=el.dataset.suffix||'';
+    let n=0; const step=Math.max(1,Math.round(target/20));
+    const t=setInterval(()=>{n+=step; if(n>=target){n=target;clearInterval(t);} el.textContent=(target>=2?n+'+':n)+suffix;},45);
+    cio.unobserve(el);
+  })},{threshold:0.5});
+  document.querySelectorAll('.num').forEach(el=>cio.observe(el));
+
+  // terminal
+  const commands = {
+    help: () => `available commands:
+  about    — who is Harshinee?
+  now      — what I'm building
+  skills   — the toolkit
+  contact  — reach me
+  fun      — a random fact
+  clear    — clear the screen`,
+    about: () => `Harshinee Baaskar — hands-on AI Product Builder /
+Product Engineer, based in Berlin. 2+ years taking consumer
+financial products from problem to production: framing the
+problem, writing specs, building in Claude Code, leading QA
+& test automation, and owning production stability.`,
+    now: () => `Junior AI Product Manager @ Inca (Oct 2025 -> now)
+Own an insurance-claims automation workflow end to end and
+lead QA, test automation, and production stability — writing
+automated tests, triaging bugs, and keeping it reliable.`,
+    skills: () => `AI/Product : Claude Code · Figma · Mixpanel · Looker · Notion · n8n
+Technical  : SQL · Python · Tableau · test automation · AI agent eval
+Languages  : English (pro) · Tamil (native) · German (A2)`,
+    contact: () => `email    : sbharshinee@gmail.com
+linkedin : linkedin.com/in/sbharshinee
+location : Berlin, Germany`,
+    fun: () => {
+      const f=["Wrote a TUM thesis on helping neurodivergent people excel in studies.",
+      "Founding member of CropBuddy — ag-analytics for small-scale farmers.",
+      "Shipped an AI B2B MVP in just 3 months at Digital Product School.",
+      "First product hire at Inca — the MVP I built became the Pilot product.",
+      "Faked the confidence, earned the competence. Every single time."];
+      return f[Math.floor(Math.random()*f.length)];
+    },
+    clear: () => '__CLEAR__'
+  };
+  const term=document.getElementById('term'), hist=document.getElementById('term-history'), input=document.getElementById('term-input');
+  let buffer='';
+  function println(h){const d=document.createElement('div');d.className='term-line term-out';d.innerHTML=h;hist.appendChild(d);}
+  function echo(c){const d=document.createElement('div');d.className='term-line';d.innerHTML=`<span class="term-prompt">➜ </span><span>${c}</span>`;hist.appendChild(d);}
+  println("type 'help' to get started ✨");
+  function run(raw){const cmd=raw.trim().toLowerCase();echo(raw);if(!cmd)return;
+    if(commands[cmd]){const o=commands[cmd]();if(o==='__CLEAR__'){hist.innerHTML='';return;}println(o.replace(/\n/g,'<br>'));}
+    else println(`command not found: <span style="color:var(--pink)">${cmd}</span> — try <span style="color:var(--mint)">help</span>`);
+    term.scrollTop=term.scrollHeight;}
+  document.addEventListener('keydown',(e)=>{
+    const r=term.getBoundingClientRect(); if(!(r.top<innerHeight&&r.bottom>0))return;
+    if(e.key==='Enter'){run(buffer);buffer='';input.textContent='';e.preventDefault();}
+    else if(e.key==='Backspace'){buffer=buffer.slice(0,-1);input.textContent=buffer;e.preventDefault();}
+    else if(e.key.length===1&&!e.metaKey&&!e.ctrlKey){buffer+=e.key;input.textContent=buffer;}
+  });
+  term.addEventListener('click',()=>term.focus());
+
+  // konami
+  const seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let pos=0;
+  document.addEventListener('keydown',(e)=>{
+    pos=(e.key===seq[pos])?pos+1:(e.key===seq[0]?1:0);
+    if(pos===seq.length){pos=0;confetti();document.body.style.transition='filter .4s';document.body.style.filter='hue-rotate(120deg)';setTimeout(()=>document.body.style.filter='',2200);}
+  });
+  function confetti(){const c=['#FF5C7A','#7B6CFF','#12C79B','#FFC93C','#45C4FF'];
+    for(let i=0;i<90;i++){const d=document.createElement('div');
+    d.style.cssText=`position:fixed;top:-10px;left:${Math.random()*100}vw;width:10px;height:10px;z-index:999;background:${c[i%5]};border:2px solid #17131F;border-radius:${Math.random()>.5?'50%':'2px'};pointer-events:none;`;
+    document.body.appendChild(d);
+    d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(105vh) rotate(${720*Math.random()}deg)`,opacity:.9}],{duration:1900+Math.random()*1500}).onfinish=()=>d.remove();}}
+</script>
+</body>
+</html>
