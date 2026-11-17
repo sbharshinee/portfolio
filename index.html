@@ -56,6 +56,15 @@
   .nav-links a:hover { border: var(--bd); background: #fff; box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px,-1px); }
   @media (max-width: 680px) { .nav-links { display: none; } .brand { font-size: 0.6rem; } }
 
+  /* ---- podcast highlight ---- */
+  .nav-links a.nav-pod { background: var(--yellow); border: var(--bd); box-shadow: 3px 3px 0 var(--ink); }
+  .podcast-bar { background: var(--yellow); border-bottom: var(--bd); }
+  .podcast-bar .wrap { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 12px 20px; text-align: center; }
+  .podcast-bar .pb-tag { font-family: "Press Start 2P", monospace; font-size: 0.62rem; background: var(--pink); color: #fff; border: var(--bd); padding: 7px 10px; border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg); }
+  .podcast-bar .pb-text { font-weight: 700; font-size: 1rem; }
+  .podcast-bar .pb-text span { font-weight: 500; }
+  .podcast-bar .btn { padding: 9px 16px; font-size: 0.85rem; }
+
   /* ---- hero = the game ---- */
   .hero { padding: 40px 0 26px; }
   .hero-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -231,9 +240,19 @@
       <a href="#work">Work</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
+      <a class="nav-pod" href="https://www.youtube.com/@unfinishedmapswithharshii" target="_blank" rel="noopener">🎙 Podcast</a>
     </div>
   </div>
 </nav>
+
+<!-- PODCAST HIGHLIGHT -->
+<div class="podcast-bar">
+  <div class="wrap">
+    <span class="pb-tag">🎙 NEW PODCAST</span>
+    <span class="pb-text">Unfinished Maps <span>— unfiltered conversations with product leaders, hosted by me.</span></span>
+    <a class="btn btn-white" href="https://www.youtube.com/@unfinishedmapswithharshii" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+  </div>
+</div>
 
 <!-- HERO = THE GAME -->
 <section class="hero" id="play">
@@ -321,12 +340,12 @@
     <h2 class="reveal">Where I've <span class="mark">built</span></h2>
     <div class="timeline">
       <div class="job reveal">
-        <div class="job-head"><span class="job-role">Junior AI Product Manager</span><span class="job-co">· Inca</span><span class="job-date">Oct 2025 – Now</span></div>
-        <p>Own an insurance-claims automation workflow end to end — framing user problems, writing PRDs, defining how the AI agents behave. I <b>lead QA, test automation, and production stability</b>: writing and maintaining automated tests, triaging bugs, validating changes before release, and keeping the live product reliable.</p>
+        <div class="job-head"><span class="job-role">AI Product Builder</span><span class="job-co">· Inca</span><span class="job-date">Nov 2025 – Now</span></div>
+        <p>I step into the areas of the product where no one is available, learn fast, and hand over something that just runs. <b>Current focus: QA automation and product analytics</b> — building an army of test agents that guards every release, so nobody has to stay up all night, and tracking how users really behave in the product. Before that: built the claims workflows that helped take agentic AI to production, designed urgent UX flows in Figma, and talked to users to shape the next priorities.</p>
       </div>
       <div class="job reveal">
-        <div class="job-head"><span class="job-role">Founders Associate Intern (Product)</span><span class="job-co">· Inca</span><span class="job-date">Sep – Oct 2025</span></div>
-        <p>First product hire, supporting the CPO from zero — the MVP I helped build and launch became the company's Pilot. Ran the full product loop: backlog, specs, and shipping features with engineering (building directly in Claude Code). Curated datasets to train &amp; evaluate AI agents.</p>
+        <div class="job-head"><span class="job-role">Founders Associate (Product)</span><span class="job-co">· Inca</span><span class="job-date">Sep – Oct 2025</span></div>
+        <p>The first intense months at the very start of an agentic AI product, with no one to cover the gaps. <b>First product hire, supporting the CPO from zero</b> — the MVP I helped build and launch became the company's Pilot. Ran a same-day loop from idea to user feedback to fix, ran user conversations and expert interviews to build the first prioritised backlog, vibe-coded parts of the front end when engineering was at capacity, and owned the initial evaluation of the agents, backed by curated specialist datasets.</p>
       </div>
       <div class="job reveal">
         <div class="job-head"><span class="job-role">Product Owner Intern</span><span class="job-co">· Digital Charging Solutions</span><span class="job-date">Nov 2024 – Aug 2025</span></div>
@@ -401,6 +420,7 @@
       <div class="row">
         <a class="btn btn-yellow" href="mailto:sbharshinee@gmail.com">✉ sbharshinee@gmail.com</a>
         <a class="btn btn-white" href="https://linkedin.com/in/sbharshinee" target="_blank" rel="noopener">in · LinkedIn</a>
+        <a class="btn btn-white" href="https://www.youtube.com/@unfinishedmapswithharshii" target="_blank" rel="noopener">▶ Podcast · Unfinished Maps</a>
       </div>
     </div>
   </div>
@@ -440,15 +460,16 @@ Product Engineer, based in Berlin. 2+ years taking consumer
 financial products from problem to production: framing the
 problem, writing specs, building in Claude Code, leading QA
 & test automation, and owning production stability.`,
-    now: () => `Junior AI Product Manager @ Inca (Oct 2025 -> now)
-Own an insurance-claims automation workflow end to end and
-lead QA, test automation, and production stability — writing
-automated tests, triaging bugs, and keeping it reliable.`,
+    now: () => `AI Product Builder @ Inca (Nov 2025 -> now)
+I step into the areas of the product where no one is available.
+Focus: QA automation (test agents on every release) + product analytics.
+Before that: claims workflows that took agentic AI to production.`,
     skills: () => `AI/Product : Claude Code · Figma · Mixpanel · Looker · Notion · n8n
 Technical  : SQL · Python · Tableau · test automation · AI agent eval
 Languages  : English (pro) · Tamil (native) · German (A2)`,
     contact: () => `email    : sbharshinee@gmail.com
 linkedin : linkedin.com/in/sbharshinee
+podcast  : youtube.com/@unfinishedmapswithharshii
 location : Berlin, Germany`,
     fun: () => {
       const f=["Wrote a TUM thesis on helping neurodivergent people excel in studies.",
