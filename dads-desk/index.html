@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dad's Desk: the paperwork off his plate, he keeps the final say</title>
+  <meta name="description" content="Dad's Desk is an offline pipeline that drafts a bank-ready report from supplier invoices and machine photos. Small local AI models help read, code does the checking, and a human signs it off. A side project built for my father, a machinery valuer.">
+  <meta property="og:title" content="Dad's Desk">
+  <meta property="og:description" content="The paperwork off his plate. He keeps the final say.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M18 42h28M24 42v-8a8 8 0 0 1 16 0v8' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Dad's Desk, top of page">
+    <span class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 19v-5a5 5 0 0 1 10 0v5M12 5v3"/></svg>
+    </span>
+    Dad's Desk
+  </a>
+  <nav aria-label="Page sections">
+    <a href="#story">Why</a>
+    <a href="#road">The story</a>
+    <a href="#helpers">How it works</a>
+    <a href="#teach">How it learns</a>
+    <a href="#trust">Trust</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">A side project, built for one very particular user</p>
+      <h1>The paperwork, off his plate.<br><span>He keeps the final say.</span></h1>
+      <p class="lead">Dad's Desk drafts a bank-ready report from supplier invoices and machine photos. It runs completely offline on one computer. Small local AI models help read the paperwork, code does the sums and the checking, and a human confirms every figure.</p>
+      <p class="cta-row">
+        <a class="btn primary" href="#helpers">See how it works</a>
+        <a class="btn" href="#road">Follow his week</a>
+      </p>
+      <ul class="chips" aria-label="Key facts">
+        <li>Completely offline</li>
+        <li>Small local AI models</li>
+        <li>Mac and Windows</li>
+        <li>Invented data in every screenshot</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="false">
+      <figure class="shot shot-app">
+        <img src="img/app-home.png" width="2040" height="1230" alt="The Dad's Desk home screen: a sidebar, four summary cards and a list with one example report marked 'Report made'.">
+      </figure>
+    </div>
+  </section>
+
+  <section id="story" class="band">
+    <div class="wrap narrow">
+      <h2>Why this exists</h2>
+      <p class="big">My father is a chartered engineer and a registered valuer for machinery and plant. When a bank lends money for new machines, he visits the site, checks what was bought, and writes a detailed report. Then he does it again for the next client, and the next bank. He writes a great many of these, and no two clients want quite the same layout.</p>
+      <p>The valuing is his craft. The part around it is retyping: supplier names, invoice numbers, dates, line items, totals, an amount in words, a photo sheet, page numbers that have to add up. Hours of it, on every report, and one slipped digit matters.</p>
+      <p>So I'm building the part that isn't his craft: the reading, the typing, the sums and the checking. It also learns how each client likes its report, from his own past reports. He still decides everything, and Dad's Desk says plainly what it isn't sure of.</p>
+    </div>
+  </section>
+
+  <section id="road" class="road">
+    <div class="wrap">
+      <p class="eyebrow">The story</p>
+      <h2>Meanwhile, somewhere on the road&hellip;</h2>
+      <p class="sub">A valuer doesn't sit at a desk all week. He goes to the machines, for a different client every day, and every client expects its own kind of report. That's a lot of different formats waiting for him at home. Here is a made-up week, and where Dad's Desk fits in.</p>
+
+      <ol class="route">
+        <li class="stop now">
+          <span class="pin" aria-hidden="true">🥖</span>
+          <div class="stop-card">
+            <p class="day">Monday &middot; a bakery in a small town</p>
+            <h3>Three ovens and a cold room</h3>
+            <p>He checks that everything the bank paid for has really arrived and is running. The paperwork is the pile of supplier invoices.</p>
+            <p class="tag ok">Built in: the desk drafts this one</p>
+          </div>
+        </li>
+        <li class="stop soon">
+          <span class="pin" aria-hidden="true">🧵</span>
+          <div class="stop-card">
+            <p class="day">Tuesday &middot; a textile mill, two hours away</p>
+            <h3>Looms, a boiler and one very old generator</h3>
+            <p>A different report, with a different layout and different questions. The bank wants a value for each machine.</p>
+            <p class="tag ok">Valuation report &middot; learned from his examples</p>
+          </div>
+        </li>
+        <li class="stop soon">
+          <span class="pin" aria-hidden="true">🥛</span>
+          <div class="stop-card">
+            <p class="day">Wednesday &middot; a dairy by the river</p>
+            <h3>A milk chiller and a packing line</h3>
+            <p>This time it's for insurance, so the same machines need to be described in a new way.</p>
+            <p class="tag ok">Insurance valuation &middot; learned from his examples</p>
+          </div>
+        </li>
+        <li class="stop soon">
+          <span class="pin" aria-hidden="true">🖨️</span>
+          <div class="stop-card">
+            <p class="day">Thursday &middot; a print shop, four hours by bus</p>
+            <h3>A new press, half unpacked</h3>
+            <p>The loan is paid out in stages, so he visits twice: once now, once when the machine is running.</p>
+            <p class="tag ok">Progress visit report &middot; learned from his examples</p>
+          </div>
+        </li>
+        <li class="stop home">
+          <span class="pin" aria-hidden="true">🏠</span>
+          <div class="stop-card">
+            <p class="day">Friday &middot; home, finally</p>
+            <h3>Five drafts waiting, not five blank pages</h3>
+            <p>He reads, fixes a word or two, and signs. He has the final say on every report, and that part never gets handed over.</p>
+            <p class="tag you">His signature &middot; always</p>
+          </div>
+        </li>
+      </ol>
+      <p class="note">These places and companies are invented. Every kind of report is one he writes in real life. For each new kind, he shows the desk a few of his past reports and it learns the layout.</p>
+    </div>
+  </section>
+
+  <section id="teach" class="wrap teach">
+    <p class="eyebrow">The template learner</p>
+    <h2>He writes. The desk learns the template.</h2>
+    <p class="sub">There is no single report. He writes many, for many clients and many banks, and each one expects its own layout, wording and order of things. Nobody can hard-code all of that, and it keeps changing. So the desk doesn't ship with the templates. It learns them from him: he shows it two or three of his past reports for a client, and it works out the rest, all on his own computer.</p>
+
+    <ol class="learn">
+      <li>
+        <span class="num">1</span>
+        <div>
+          <h3>He writes reports, the way he always has</h3>
+          <p>For different clients, for different banks, in different formats. This is his real work, and it keeps going all year.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <div>
+          <h3>He feeds a few finished ones in</h3>
+          <p>Two or three past reports for one client or report type, as PDFs, go into the desk on his own computer. They stay there, private, and are never committed anywhere.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <div>
+          <h3>The desk reads them and finds the pattern</h3>
+          <p>It reads each page, lines the examples up side by side, and separates the wording that never changes from the places that do, which are the fields. A small local model only suggests names for the fields. Anything it isn't sure of is flagged.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <div>
+          <h3>He approves the template</h3>
+          <p>A plain screen shows the original page next to what the desk understood: fixed wording in grey, fields highlighted, flags listed first. He corrects names, merges or splits fields, and approves. Nothing is used before he does.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">5</span>
+        <div>
+          <h3>A new job arrives as a folder</h3>
+          <p>Invoices, photos and the site record. He picks the kind of report, the desk reads everything and drafts it in that template. Every figure sits beside the original it came from, the gaps are listed, and he checks, corrects and signs.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">6</span>
+        <div>
+          <h3>A template has to earn its freedom</h3>
+          <p>A held-out check rebuilds his own example reports from the template and compares them with the originals. A new type starts on trial, with him reviewing every field. Only a type that passes with no unflagged mistakes earns more freedom, and one that slips goes back to trial.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="loop">Then back to step 1 for the next client. Every kind of report he adds makes the desk more useful, and the final say stays his.</p>
+  </section>
+
+  <section id="helpers" class="band">
+    <div class="wrap">
+      <h2>The helpers behind the draft</h2>
+      <p class="sub">While he's driving, a small team of helpers gets the report ready, completely offline, on his own computer. Most of them are ordinary, predictable code. The only AI is small local models that read and suggest names, and they never decide anything.</p>
+
+      <div class="crew">
+        <article>
+          <span class="avatar" aria-hidden="true">📂</span>
+          <h3>The Sorter</h3>
+          <p>Looks in the folder and works out what's an invoice, what's a photo and what's the site record.</p>
+          <p class="tag ok">Plain code</p>
+        </article>
+        <article>
+          <span class="avatar" aria-hidden="true">👓</span>
+          <h3>The Reader</h3>
+          <p>Data ingestion with offline models: text recognition reads the scans, and a small language model on his own computer suggests the details. It may only use words that are actually printed on the page.</p>
+          <p class="tag ok">Offline AI models</p>
+        </article>
+        <article>
+          <span class="avatar" aria-hidden="true">🧮</span>
+          <h3>The Checker</h3>
+          <p>Does the sums, writes the amount in words, and lists what's still missing on the "Open checks" page.</p>
+          <p class="tag ok">Plain code</p>
+        </article>
+        <article>
+          <span class="avatar" aria-hidden="true">🎯</span>
+          <h3>The Scorer</h3>
+          <p>Compares what the desk drafts with reports he already accepted, so progress is measured instead of guessed. Runs offline.</p>
+          <p class="tag ok">Plain code</p>
+        </article>
+      </div>
+
+      <div class="probation">
+        <h3>How the desk earns more freedom</h3>
+        <p>Think of a new employee on probation. Every helper follows clear rules, and nothing acts on its own without his approval. A report type only gets more freedom after it passes the check on his own signed reports, kept private. Learning, ingestion and scoring all run completely offline, with no cloud and nothing sent anywhere. The result is one folder in, a finished draft out, and him giving the final say. It's the paperwork taken off his plate, not him taken out of the picture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="wrap">
+    <h2>Every new job</h2>
+    <p class="sub">What happens each time a new folder arrives. It looks short, but a lot of work sits behind each step.</p>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <h3>Drop in the folder</h3>
+        <p>Invoices as PDF or scans, machine photos and the site record, all in one box. The desk sorts out what is what and splits multi-page invoice PDFs. He chooses the kind of report, including the ones the desk learned from him.</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <h3>Check what it read</h3>
+        <p>Each invoice appears beside the details read from it. He compares the picture with the text and fixes anything. Nothing goes in the report until he has seen it.</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <h3>Get the PDF</h3>
+        <p>The report is built as a PDF in the layout of that kind of report, with totals, amount in words and page numbers worked out by code. Then he signs it off.</p>
+      </li>
+    </ol>
+
+    <figure class="wide">
+      <img src="img/app-machines.png" width="2040" height="1230" loading="lazy" alt="Step 2 of the app: a progress bar with three steps, a large drop area for invoice scans and photos, and form cards showing supplier and invoice number for each invoice.">
+      <figcaption>Step 2, with invented example data. Drop files on top, check what was read below.</figcaption>
+    </figure>
+  </section>
+
+  <section id="trust" class="wrap">
+    <h2>Built to be trusted, not just fast</h2>
+    <div class="grid">
+      <article>
+        <h3>Completely offline</h3>
+        <p>No cloud, no account, no telemetry. Once it's set up, it never needs the internet, and client files never leave the machine. The code repository holds only invented sample data.</p>
+      </article>
+      <article>
+        <h3>Code does the maths</h3>
+        <p>Totals, the amount in words, carry-forward rows and page counts come from calculations. The app stops the build if its own checks fail, so a wrong total can't slip into the PDF.</p>
+      </article>
+      <article>
+        <h3>Gaps never block him</h3>
+        <p>If a detail is missing, the report prints a blank line to fill in by hand. A final "Open checks" page lists what is still open, so nothing is guessed or hidden.</p>
+      </article>
+      <article>
+        <h3>A human confirms every figure</h3>
+        <p>Machine-read text is a proposal. He sees the original beside it, and he is the one who says it is right.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap tech">
+    <h2>Under the hood</h2>
+    <p class="sub">Small on purpose, so it can run on one ordinary computer.</p>
+    <ul class="stack">
+      <li>Python and Flask</li>
+      <li>SQLite</li>
+      <li>PyMuPDF</li>
+      <li>LibreOffice for PDF output</li>
+      <li>Offline text recognition (RapidOCR)</li>
+      <li>A small local language model (Ollama)</li>
+      <li>Scoring against checked reports</li>
+      <li>Over 700 automated tests</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>Dad's Desk</strong> is a personal project. It is not on sale, and it is not affiliated with any bank.</p>
+  <p class="small">Every screenshot and report page on this site uses invented people, companies and numbers.</p>
+</footer>
+
+</body>
+</html>

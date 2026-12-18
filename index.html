@@ -141,6 +141,9 @@
   .card:nth-child(1) .badge { background: var(--pink); color:#fff; }
   .card:nth-child(2) .badge { background: var(--sky); }
   .card:nth-child(3) .badge { background: var(--mint); color:#fff; }
+  .side-grid { display: grid; grid-template-columns: 1fr; max-width: 680px; margin-top: 26px; }
+  .side-grid .card .badge { background: var(--purple); color: #fff; }
+  .side-grid .card .btn { margin-top: 12px; }
   .card .ico { font-size: 2rem; }
   .card h3 { font-size: 1.2rem; margin: 8px 0; }
   .card p { font-weight: 500; }
@@ -238,6 +241,7 @@
       <a href="#play">▶ Play</a>
       <a href="#story">Story</a>
       <a href="#work">Work</a>
+      <a href="#side">Side project</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
       <a class="nav-pod" href="https://www.youtube.com/@unfinishedmapswithharshii" target="_blank" rel="noopener">🎙 Podcast</a>
@@ -362,6 +366,23 @@
       <div class="job reveal">
         <div class="job-head"><span class="job-role">Product Analytics (Working Student)</span><span class="job-co">· Personio</span><span class="job-date">Mar – Aug 2022</span></div>
         <p>Built SQL &amp; Tableau dashboards tracking core product KPIs, enabling data-driven strategy across the PM team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIDE PROJECT -->
+<section id="side">
+  <div class="wrap">
+    <div class="kicker reveal">// BUILT FOR ONE USER</div>
+    <h2 class="reveal">A side project for <span class="mark">my dad</span></h2>
+    <div class="side-grid">
+      <div class="card reveal">
+        <span class="badge">SIDE PROJECT</span>
+        <div class="ico">🗂️</div>
+        <h3>Dad's Desk</h3>
+        <p>My father is a machinery valuer and writes many reports for many banks, each in its own layout. Dad's Desk is a <b>fully offline</b> tool I'm building that drafts those reports from supplier invoices and machine photos, and learns a new layout from a few of his past reports. Small local AI models help read, code does the sums and checks, and <b>he keeps the final say</b>.</p>
+        <a class="btn btn-yellow" href="dads-desk/">Open the Dad's Desk page →</a>
       </div>
     </div>
   </div>
