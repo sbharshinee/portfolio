@@ -54,7 +54,7 @@
     border-radius: 8px; border: 2px solid transparent; transition: 0.12s;
   }
   .nav-links a:hover { border: var(--bd); background: #fff; box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px,-1px); }
-  @media (max-width: 680px) { .nav-links { display: none; } .brand { font-size: 0.6rem; } }
+  @media (max-width: 680px) { .brand { font-size: 0.6rem; } }
 
   /* ---- podcast highlight ---- */
   .nav-links a.nav-pod { background: var(--yellow); border: var(--bd); box-shadow: 3px 3px 0 var(--ink); }
@@ -141,9 +141,6 @@
   .card:nth-child(1) .badge { background: var(--pink); color:#fff; }
   .card:nth-child(2) .badge { background: var(--sky); }
   .card:nth-child(3) .badge { background: var(--mint); color:#fff; }
-  .side-grid { display: grid; grid-template-columns: 1fr; max-width: 680px; margin-top: 26px; }
-  .side-grid .card .badge { background: var(--purple); color: #fff; }
-  .side-grid .card .btn { margin-top: 12px; }
   .card .ico { font-size: 2rem; }
   .card h3 { font-size: 1.2rem; margin: 8px 0; }
   .card p { font-weight: 500; }
@@ -184,6 +181,38 @@
   .job-date { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; margin-left: auto; opacity: 0.7; }
   .job p { font-weight: 500; margin-top: 6px; }
   .job p b { background: var(--sky); box-shadow: 2px 2px 0 var(--ink); padding: 0 3px; }
+
+  /* side quest: the 16-page boss */
+  .boss { background: #fff; border: var(--bd); border-radius: 18px; box-shadow: var(--sh-lg); padding: 26px; }
+  .boss-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
+  .boss-name { font-family: "Press Start 2P", monospace; font-size: 0.7rem; }
+  .boss-hp { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 500; }
+  .pages { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; }
+  @media (max-width: 760px) { .pages { grid-template-columns: repeat(8, 1fr); } }
+  .pg {
+    aspect-ratio: 3 / 4; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 2px 2px 0 var(--ink);
+    position: relative; transition: transform .12s; cursor: default;
+  }
+  .pg:hover { transform: translateY(-5px) rotate(-3deg); }
+  .pg::after { content: ""; position: absolute; left: 18%; right: 18%; top: 22%; height: 2px; background: var(--ink); opacity: .55; box-shadow: 0 6px 0 var(--ink), 0 12px 0 var(--ink); }
+  .pg.typed { background: var(--pink); } .pg.nums { background: var(--sky); }
+  .pg.inv { background: var(--yellow); } .pg.pho { background: var(--mint); }
+  .pg.bug::before {
+    content: "!"; position: absolute; top: -9px; right: -7px; z-index: 2; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--ink); font: 800 0.7rem/14px "Space Grotesk", sans-serif; text-align: center; color: #d6204b;
+    animation: bugpulse 1.4s ease-in-out infinite;
+  }
+  @keyframes bugpulse { 50% { transform: scale(1.3); } }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 500; }
+  .legend i { display: inline-block; width: 11px; height: 14px; border: 2px solid var(--ink); border-radius: 2px; margin-right: 6px; vertical-align: -2px; }
+  .boss-note { margin-top: 14px; font-weight: 500; font-size: 0.95rem; }
+  .boss-note b { background: var(--pink); color: #fff; padding: 0 4px; box-shadow: 2px 2px 0 var(--ink); }
+  .sq-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 30px; }
+  @media (max-width: 760px){ .sq-grid { grid-template-columns: 1fr; } }
+  .sq-grid .card:nth-child(1) .badge { background: var(--yellow); color: var(--ink); }
+  .sq-grid .card:nth-child(2) .badge { background: var(--pink); color:#fff; }
+  .sq-grid .card:nth-child(3) .badge { background: var(--sky); color: var(--ink); }
+  .sq-grid .card:nth-child(4) .badge { background: var(--mint); color:#fff; }
 
   /* skills */
   .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -228,23 +257,103 @@
   footer { border-top: var(--bd); padding: 30px 0 50px; text-align: center; font-weight: 500; }
   footer .tip { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; opacity: 0.65; margin-top: 6px; }
 
+  /* ---- revamp: structure, rhythm, mobile nav, XP bar ---- */
+  section { padding: 56px 0; }
+  .xp { position: absolute; left: 0; bottom: -3px; height: 6px; width: 0; background: var(--mint); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); border-right: 2px solid var(--ink); z-index: 61; transition: width .1s linear; }
+  nav .wrap { gap: 10px; }
+  .nav-links a.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .nav-links a.nav-pod.on { background: var(--yellow); color: var(--ink); }
+  section.band { border-top: var(--bd); border-bottom: var(--bd); background-image: none; }
+  .band + .band { border-top: none; }
+  #sidequest { background: #DFF4FF; }
+  #work { background: #fff; }
+  #skills .chip { background: #fff; }
+  .timeline { margin-top: 30px; }
+  .polaroid { margin-top: 36px; margin-bottom: 8px; }
+  .kicker { letter-spacing: .02em; }
+  h2 { margin-bottom: 16px; }
+  @media (max-width: 680px) {
+    section { padding: 42px 0; }
+    nav .wrap { height: auto; min-height: 58px; padding-top: 8px; padding-bottom: 10px; flex-wrap: wrap; }
+    .nav-links { display: flex; order: 3; width: 100%; overflow-x: auto; gap: 6px; padding: 2px 2px 6px; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; font-size: .8rem; padding: 6px 10px; border: 2px solid var(--ink); background: #fff; }
+    .nav-links a.nav-pod { background: var(--yellow); }
+    .punch { padding: 22px; }
+    .contact { padding: 34px 20px; }
+    .stat .num { font-size: 1.15rem; }
+    .game-frame .label { font-size: .5rem; left: 12px; padding: 6px 8px; }
+  }
+
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s, transform .6s; }
   .reveal.in { opacity: 1; transform: none; }
+
+  /* next level */
+  .next { margin-top: 30px; background: var(--ink); color: var(--paper); border: var(--bd); border-radius: 18px; box-shadow: var(--sh-lg); padding: 30px; }
+  .next .nk { font-family: "Press Start 2P", monospace; font-size: .6rem; color: var(--yellow); margin-bottom: 12px; }
+  .next h3 { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.15; margin-bottom: 10px; }
+  .next h3 b { color: var(--yellow); }
+  .next .nl { font-weight: 500; max-width: 720px; font-size: 1.05rem; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 22px 0; font-weight: 700; }
+  .flow span.n { background: var(--paper); color: var(--ink); border: 2px solid var(--paper); border-radius: 10px; padding: 8px 14px; }
+  .flow span.n:nth-child(3) { background: var(--sky); } .flow span.n:nth-child(5) { background: var(--mint); color: #fff; }
+  .flow .ar { color: var(--yellow); font-family: "Press Start 2P", monospace; font-size: .8rem; }
+  .nsteps { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  @media (max-width: 760px) { .nsteps { grid-template-columns: 1fr; } }
+  .nsteps div { border: 2px solid var(--paper); border-radius: 12px; padding: 16px; font-weight: 500; font-size: .95rem; }
+  .nsteps b { display: block; font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--yellow); margin-bottom: 6px; }
+  .status { margin-top: 18px; font-family: "JetBrains Mono", monospace; font-size: .8rem; opacity: .85; }
+
+  .built { margin-top: 30px; background: #fff; border: var(--bd); border-radius: 18px; box-shadow: var(--sh-lg); padding: 28px; }
+  .built .bk { display: inline-block; font-family: "Press Start 2P", monospace; font-size: .55rem; background: var(--mint); color: #fff; border: var(--bd); box-shadow: 3px 3px 0 var(--ink); border-radius: 6px; padding: 6px 8px; margin-bottom: 14px; }
+  .built h3 { font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.15; margin-bottom: 14px; }
+  .built ul { list-style: none; display: grid; grid-template-columns: repeat(2,1fr); gap: 10px 26px; }
+  @media (max-width: 760px) { .built ul { grid-template-columns: 1fr; } }
+  .built li { font-weight: 500; padding-left: 28px; position: relative; }
+  .built li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; background: var(--mint); color: #fff; border: 2px solid var(--ink); border-radius: 5px; font-weight: 800; font-size: .8rem; line-height: 16px; text-align: center; }
+  .next .nk { color: var(--sky); }
+
+  .built p.bl { font-weight: 500; max-width: 760px; margin-bottom: 18px; }
+  .btiles { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+  @media (max-width: 860px) { .btiles { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 480px) { .btiles { grid-template-columns: 1fr; } }
+  .btiles div { border: var(--bd); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 16px; }
+  .btiles div:nth-child(1) { background: var(--pink); color:#fff; }
+  .btiles div:nth-child(2) { background: var(--sky); }
+  .btiles div:nth-child(3) { background: var(--yellow); }
+  .btiles div:nth-child(4) { background: var(--mint); color:#fff; }
+  .btiles b { display: block; font-size: 1.25rem; line-height: 1.15; margin-bottom: 6px; }
+  .btiles span { font-weight: 500; font-size: .92rem; display: block; }
+
+  .prog { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 20px 0 6px; }
+  @media (max-width: 860px) { .prog { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 480px) { .prog { grid-template-columns: 1fr; } }
+  .prog div { border: 2px solid var(--paper); border-radius: 12px; padding: 14px 16px; font-weight: 700; }
+  .prog div::before { content: "◔ "; color: var(--yellow); }
+
+  .next .nl2 { font-weight: 500; max-width: 760px; font-size: 1.02rem; margin-top: 10px; }
+  .prog.long { grid-template-columns: repeat(2,1fr); gap: 14px; margin: 22px 0 8px; }
+  @media (max-width: 760px) { .prog.long { grid-template-columns: 1fr; } }
+  .prog.long div { font-weight: 500; font-size: .98rem; }
+  .prog.long div::before { content: none; }
+  .prog.long b { display: block; margin-bottom: 4px; font-size: 1.05rem; }
+  .prog.long b::before { content: "◔ "; color: var(--yellow); }
 </style>
 </head>
 <body>
 
 <nav>
+  <div class="xp" id="xp"></div>
   <div class="wrap">
     <div class="brand">HB ▸</div>
     <div class="nav-links">
       <a href="#play">▶ Play</a>
       <a href="#story">Story</a>
+      <a href="#sidequest">Side quest</a>
       <a href="#work">Work</a>
-      <a href="#side">Side project</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <a class="nav-pod" href="https://www.youtube.com/@unfinishedmapswithharshii" target="_blank" rel="noopener">🎙 Podcast</a>
+      <a class="nav-pod" href="https://unfinishedmapswithharshii.substack.com" target="_blank" rel="noopener">🎙 Podcast</a>
     </div>
   </div>
 </nav>
@@ -254,7 +363,7 @@
   <div class="wrap">
     <span class="pb-tag">🎙 NEW PODCAST</span>
     <span class="pb-text">Unfinished Maps <span>— unfiltered conversations with product leaders, hosted by me.</span></span>
-    <a class="btn btn-white" href="https://www.youtube.com/@unfinishedmapswithharshii" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-white" href="https://unfinishedmapswithharshii.substack.com" target="_blank" rel="noopener">✎ Read on Substack</a>
   </div>
 </div>
 
@@ -337,8 +446,97 @@
   </div>
 </section>
 
+<!-- SIDE QUEST -->
+<section id="sidequest" class="band">
+  <div class="wrap">
+    <div class="kicker reveal">// SIDE QUEST</div>
+    <h2 class="reveal">Dad's <span class="mark">evenings,</span> back</h2>
+    <p class="lead reveal">I wanted more time with my dad, so I built an offline tool, with a team of AI agents, to make his job easier. He is a machinery valuer, and his bank reports were typed by hand.</p>
+
+    <div class="boss reveal">
+      <div class="boss-top">
+        <span class="boss-name">ONE INSTALLATION REPORT</span>
+        <span class="boss-hp">HP: 16 pages · every number must match</span>
+      </div>
+      <div class="pages" aria-label="Sixteen pages of one report">
+        <div class="pg typed" title="Cover"></div>
+        <div class="pg typed" title="Certificate and declaration"></div>
+        <div class="pg typed" title="Valuation table"></div>
+        <div class="pg nums" title="Machine list, page 1"></div>
+        <div class="pg nums bug" title="Machine list, page 2 — one wrong digit and the bank sends it back"></div>
+        <div class="pg inv" title="Supplier invoice 1"></div>
+        <div class="pg inv" title="Supplier invoice 2"></div>
+        <div class="pg inv" title="Supplier invoice 3"></div>
+        <div class="pg inv" title="Supplier invoice 4"></div>
+        <div class="pg inv" title="Supplier invoice 5"></div>
+        <div class="pg inv" title="Supplier invoice 6"></div>
+        <div class="pg inv" title="Supplier invoice 7"></div>
+        <div class="pg inv" title="Supplier invoice 8"></div>
+        <div class="pg inv" title="Supplier invoice 9"></div>
+        <div class="pg pho" title="Photo sheet 1"></div>
+        <div class="pg pho" title="Photo sheet 2"></div>
+      </div>
+      <p class="boss-note">Miss <b>one</b> number and the whole report comes back.</p>
+    </div>
+
+    <div class="sq-grid">
+      <div class="card reveal">
+        <span class="badge">THE WHY</span>
+        <div class="ico">☕</div>
+        <h3>Get my dad his evenings back</h3>
+        <p>Every report meant hours of <b>retyping, adding up and re-checking</b> after a full day. The real skill, judging what a machine is worth, was the smallest part of the job.</p>
+      </div>
+      <div class="card reveal">
+        <span class="badge">THE PROBLEM</span>
+        <div class="ico">🗂️</div>
+        <h3>A pile, not a document</h3>
+        <p>Each report starts as <b>scanned invoices, site photos and a Word template</b>. Getting from there to a bank-ready PDF meant totals, page counts and amount-in-words, all by hand.</p>
+      </div>
+      <div class="card reveal">
+        <span class="badge">NOT EVERYTHING NEEDS AI</span>
+        <div class="ico">🧮</div>
+        <h3>Plain code does the sums</h3>
+        <p>Totals, carry-forwards and amount-in-words are <b>exact rules, not guesses</b>, so they are plain code. The only smart part reads five fields off an invoice, as a suggestion he still has to check.</p>
+      </div>
+      <div class="card reveal">
+        <span class="badge">PII</span>
+        <div class="ico">🔒</div>
+        <h3>Client data stays on one laptop</h3>
+        <p>Invoices carry <b>names, addresses, GST and bank details</b>. So it runs offline with no cloud AI and no tracking, and every test and doc uses invented people. Real files never enter the code.</p>
+      </div>
+    </div>
+
+        <div class="next reveal">
+      <div class="nk">// IN PROGRESS</div>
+      <h3>An agent that does the work. <b>Dad gives the final say.</b></h3>
+      <p class="nl">I want to replace the hours my dad spends on these reports with an autonomous agent. One day, all he does is upload everything into one folder, get the finished report back, and make the final call.</p>
+      <p class="nl2">It also has to scale. Today the tool handles one report type, but my dad writes many, each in its own format, and I can't hand-build a template for every one. So the agent should learn new report types from examples, and earn his trust one field at a time.</p>
+      <div class="prog long">
+        <div><b>Multiple report types</b>One is built. He writes many, each in its own format, and each needs its own rules.</div>
+        <div><b>Multiple templates</b>The agent learns a new template from example reports, so I don't hand-build one for every type.</div>
+        <div><b>Golden datasets</b>His past reports, anonymised, become the answer key the agent is measured against.</div>
+        <div><b>Evaluation reports</b>Every field is scored against the answer key. The agent only gets freedom where the scores prove it.</div>
+      </div>
+      <div class="flow"><span class="n">📁 One folder</span><span class="ar">▶</span><span class="n">🤖 Agent drafts the report</span><span class="ar">▶</span><span class="n">✅ His final say</span></div>
+      <p class="status">TODAY: one report type is built, and he reviews every number.</p>
+    </div>
+
+    <p class="reveal" style="margin-top:26px"><a class="btn btn-yellow" href="dads-desk/">Open the Dad's Desk page →</a></p>
+
+    <div class="chips reveal" style="margin-top:26px">
+      <span class="chip">Product thinking</span>
+      <span class="chip">Python</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">Offline-first</span>
+      <span class="chip">PII-safe by design</span>
+      <span class="chip">Human in the loop</span>
+      <span class="chip">19 written decisions</span>
+    </div>
+  </div>
+</section>
+
 <!-- WORK -->
-<section id="work">
+<section id="work" class="band">
   <div class="wrap">
     <div class="kicker reveal">// THE RECEIPTS</div>
     <h2 class="reveal">Where I've <span class="mark">built</span></h2>
@@ -366,23 +564,6 @@
       <div class="job reveal">
         <div class="job-head"><span class="job-role">Product Analytics (Working Student)</span><span class="job-co">· Personio</span><span class="job-date">Mar – Aug 2022</span></div>
         <p>Built SQL &amp; Tableau dashboards tracking core product KPIs, enabling data-driven strategy across the PM team.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SIDE PROJECT -->
-<section id="side">
-  <div class="wrap">
-    <div class="kicker reveal">// BUILT FOR ONE USER</div>
-    <h2 class="reveal">A side project for <span class="mark">my dad</span></h2>
-    <div class="side-grid">
-      <div class="card reveal">
-        <span class="badge">SIDE PROJECT</span>
-        <div class="ico">🗂️</div>
-        <h3>Dad's Desk</h3>
-        <p>My father is a machinery valuer and writes many reports for many banks, each in its own layout. Dad's Desk is a <b>fully offline</b> tool I'm building that drafts those reports from supplier invoices and machine photos, and learns a new layout from a few of his past reports. Small local AI models help read, code does the sums and checks, and <b>he keeps the final say</b>.</p>
-        <a class="btn btn-yellow" href="dads-desk/">Open the Dad's Desk page →</a>
       </div>
     </div>
   </div>
@@ -441,7 +622,8 @@
       <div class="row">
         <a class="btn btn-yellow" href="mailto:sbharshinee@gmail.com">✉ sbharshinee@gmail.com</a>
         <a class="btn btn-white" href="https://linkedin.com/in/sbharshinee" target="_blank" rel="noopener">in · LinkedIn</a>
-        <a class="btn btn-white" href="https://www.youtube.com/@unfinishedmapswithharshii" target="_blank" rel="noopener">▶ Podcast · Unfinished Maps</a>
+        <a class="btn btn-white" href="https://github.com/sbharshinee" target="_blank" rel="noopener">&lt;/&gt; GitHub</a>
+        <a class="btn btn-white" href="https://unfinishedmapswithharshii.substack.com" target="_blank" rel="noopener">✎ Podcast · Unfinished Maps</a>
       </div>
     </div>
   </div>
@@ -490,7 +672,8 @@ Technical  : SQL · Python · Tableau · test automation · AI agent eval
 Languages  : English (pro) · Tamil (native) · German (A2)`,
     contact: () => `email    : sbharshinee@gmail.com
 linkedin : linkedin.com/in/sbharshinee
-podcast  : youtube.com/@unfinishedmapswithharshii
+github   : github.com/sbharshinee
+podcast  : unfinishedmapswithharshii.substack.com
 location : Berlin, Germany`,
     fun: () => {
       const f=["Wrote a TUM thesis on helping neurodivergent people excel in studies.",
@@ -530,6 +713,21 @@ location : Berlin, Germany`,
     d.style.cssText=`position:fixed;top:-10px;left:${Math.random()*100}vw;width:10px;height:10px;z-index:999;background:${c[i%5]};border:2px solid #17131F;border-radius:${Math.random()>.5?'50%':'2px'};pointer-events:none;`;
     document.body.appendChild(d);
     d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(105vh) rotate(${720*Math.random()}deg)`,opacity:.9}],{duration:1900+Math.random()*1500}).onfinish=()=>d.remove();}}
+
+  /* revamp: XP bar + active nav link */
+  (function(){
+    const xp=document.getElementById('xp');
+    const links=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function upd(){
+      const h=document.documentElement; const max=h.scrollHeight-h.clientHeight;
+      xp.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+      let cur=null; const y=window.scrollY+120;
+      secs.forEach(sec=>{ if(sec.offsetTop<=y) cur=sec; });
+      links.forEach(a=>a.classList.toggle('on', cur && a.getAttribute('href')==='#'+cur.id));
+    }
+    addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  })();
 </script>
 </body>
 </html>
